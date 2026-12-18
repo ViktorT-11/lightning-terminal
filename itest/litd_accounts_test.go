@@ -58,11 +58,14 @@ func runAccountSystemTest(t *harnessTest, node *HarnessNode, hostPort,
 	require.NoError(t.t, err)
 	defer shutdownAndAssert(net, t, charlie)
 
+	// lnd only opens anchor channels, so chanReserve is what the initiator
+	// pays for the commitment: its fee (1,124 wu at the 2,500 sat/kw anchor
+	// fee rate cap) and both 330 sat anchor outputs.
 	const (
 		initialBalance = btcutil.SatoshiPerBitcoin
 		fundingAmt     = 5_000_000
 		pushAmt        = 2_000_000
-		chanReserve    = 9050
+		chanReserve    = 3470
 		chainFees      = 8237
 	)
 
